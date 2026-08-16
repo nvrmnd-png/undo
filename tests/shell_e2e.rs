@@ -104,7 +104,7 @@ fn bash_wrapper_falls_back_on_unsupported_flags() {
     t.write("a.txt", "x");
     let script = r#"
 eval "$(undo init bash)"
-mv --backup=numbered a.txt b.txt || exit 10
+cp -x a.txt b.txt || exit 10
 test -f b.txt || exit 11
 undo 2>/dev/null && exit 12  # nothing journaled → undo must fail
 echo FALLBACK_OK

@@ -215,7 +215,17 @@ mod tests {
     fn root_resolves_from_passwd() {
         let s = parse_spec("root").unwrap();
         assert_eq!(s.uid, Some(0));
-        let s = parse_spec(":root").unwrap();
+
+        let groups = fs::read_to_string("/etc/group").unwrap();
+        let gid_zero_group = groups
+            .lines()
+            .find_map(|line| {
+                let mut fields = line.split(':');
+                let name = fields.next()?;
+                (fields.nth(1)? == "0").then_some(name)
+            })
+            .unwrap();
+        let s = parse_spec(&format!(":{gid_zero_group}")).unwrap();
         assert_eq!(s.gid, Some(0));
     }
 
