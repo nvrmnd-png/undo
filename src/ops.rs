@@ -127,7 +127,7 @@ pub fn process_umask() -> u32 {
         let probe = rustix::fs::Mode::from_raw_mode(0o022);
         let old = rustix::process::umask(probe);
         rustix::process::umask(old);
-        old.as_raw_mode() & 0o777
+        u32::from(old.as_raw_mode() & 0o777)
     })
 }
 

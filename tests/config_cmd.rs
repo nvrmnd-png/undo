@@ -53,7 +53,7 @@ fn excluded_path_falls_back_silently() {
     let t = TestEnv::new();
     t.mkdir("skip");
     t.write("skip/junk.txt", "x");
-    let abs_skip = t.path("skip");
+    let abs_skip = t.path("skip").canonicalize().unwrap();
     t.write_config(&format!(
         "[exclude]\npaths = [\"{}\"]\n",
         abs_skip.display()
